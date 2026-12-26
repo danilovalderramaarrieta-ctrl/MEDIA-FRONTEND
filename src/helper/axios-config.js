@@ -1,12 +1,11 @@
 import axios from "axios";
 
-
-const axiosInstance = axios.create(
-    {
-        // baseURL: 'http://localhost:4000/'
-        baseURL: 'https://backend-media-53fm.onrender.com'
-})
+// La dirección del backend se define en la variable REACT_APP_API_URL (archivo .env).
+// Si no está definida, se usa el servidor publicado del proyecto.
+const axiosInstance = axios.create({
+    baseURL: process.env.REACT_APP_API_URL || 'https://backend-media-53fm.onrender.com'
+});
 
 export {
     axiosInstance
-}
+};
